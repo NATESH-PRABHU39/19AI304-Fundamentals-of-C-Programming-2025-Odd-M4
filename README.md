@@ -43,30 +43,46 @@
 # Program:
 #include <stdio.h>
 
-// Function to find factorial using recursion
-long long int factorial(int n) {
-    if (n == 0 || n == 1) {
-        return 1;
+int isLeapYear(int year) {
+    return ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0));
+}
+
+int isValidDate(int day, int month, int year) {
+    if (year < 1 || month < 1 || month > 12 || day < 1) {
+        return 0;
     }
-    return n * factorial(n - 1);
+
+    int daysInMonth[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    if (isLeapYear(year)) {
+        daysInMonth[2] = 29;
+    }
+
+    if (day > daysInMonth[month]) {
+        return 0;
+    }
+
+    return 1;
 }
 
 int main() {
-    int num;
+    int day, month, year;
 
-    printf("Enter a positive integer: ");
-    scanf("%d", &num);
+    printf("Enter date (DD MM YYYY): ");
+    scanf("%d %d %d", &day, &month, &year);
 
-    if (num < 0) {
-        printf("Factorial is not defined for negative numbers.\n");
+    if (isValidDate(day, month, year)) {
+        printf("%02d/%02d/%04d is a valid date.\n", day, month, year);
     } else {
-        printf("Factorial of %d = %lld\n", num, factorial(num));
+        printf("%02d/%02d/%04d is NOT a valid date.\n", day, month, year);
     }
 
     return 0;
 }
+
 # Output:
-<img width="545" height="226" alt="image" src="https://github.com/user-attachments/assets/43876bc2-f6d2-4cf2-a2e4-58da9a6edabe" />
+<img width="468" height="312" alt="image" src="https://github.com/user-attachments/assets/1e4e13eb-0eb7-4be1-8d7f-4c9efb0209ce" />
+
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -117,33 +133,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 # Program:
 #include <stdio.h>
 
-// Recursive function to find the nth Fibonacci term
-int fibonacci(int n) {
-    if (n == 0) {
-        return 0;
-    } else if (n == 1) {
-        return 1;
+// Function to find the maximum value
+int findMax(int a, int b) {
+    if (a > b) {
+        return a;
     } else {
-        return fibonacci(n - 1) + fibonacci(n - 2);
+        return b;
     }
 }
 
 int main() {
-    int terms, i;
+    int num1, num2, max;
 
-    printf("Enter the number of terms: ");
-    scanf("%d", &terms);
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
 
-    printf("Fibonacci Series: ");
-    for (i = 0; i < terms; i++) {
-        printf("%d ", fibonacci(i));
-    }
-    printf("\n");
+    max = findMax(num1, num2);
+
+    printf("Maximum value = %d\n", max);
 
     return 0;
 }
+
 # Output:
-<img width="552" height="303" alt="image" src="https://github.com/user-attachments/assets/9cb4d406-bd84-4acc-b8c1-8861a18c4083" />
+<img width="331" height="251" alt="image" src="https://github.com/user-attachments/assets/48b6e89d-cea3-4845-a29a-bdded03456e1" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -194,30 +207,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 # Program:
 #include <stdio.h>
 
-// Function to swap two numbers using call by reference
-void swap(int *a, int *b) {
-    int temp;
-    temp = *a;
-    *a = *b;
-    *b = temp;
+// Function to convert Celsius to Fahrenheit
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0 / 5.0) + 32.0;
+}
+
+// Function to convert Fahrenheit to Celsius
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32.0) * 5.0 / 9.0;
 }
 
 int main() {
-    int x, y;
+    int choice;
+    float temp, converted;
 
-    printf("Enter two numbers: ");
-    scanf("%d %d", &x, &y);
+    printf("Temperature Conversion Menu:\n");
+    printf("1. Celsius to Fahrenheit\n");
+    printf("2. Fahrenheit to Celsius\n");
+    printf("Enter your choice (1 or 2): ");
+    scanf("%d", &choice);
 
-    printf("\nBefore swapping: x = %d, y = %d\n", x, y);
-
-    swap(&x, &y);
-
-    printf("After swapping: x = %d, y = %d\n", x, y);
+    if (choice == 1) {
+        printf("Enter temperature in Celsius: ");
+        scanf("%f", &temp);
+        converted = celsiusToFahrenheit(temp);
+        printf("%.2f Celsius = %.2f Fahrenheit\n", temp, converted);
+    } else if (choice == 2) {
+        printf("Enter temperature in Fahrenheit: ");
+        scanf("%f", &temp);
+        converted = fahrenheitToCelsius(temp);
+        printf("%.2f Fahrenheit = %.2f Celsius\n", temp, converted);
+    } else {
+        printf("Invalid choice!\n");
+    }
 
     return 0;
 }
 # Output:
-<img width="492" height="328" alt="image" src="https://github.com/user-attachments/assets/5a93444e-6afb-4df1-b420-65cbda2caf46" />
+<img width="405" height="390" alt="image" src="https://github.com/user-attachments/assets/f6971304-5f80-472b-a99b-6e2ec68008a8" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -268,31 +295,66 @@ Thus, the program was implemented and executed successfully, and the required ou
 # Program:
 #include <stdio.h>
 
+void spiralPrint(int rows, int cols, int mat[rows][cols]) {
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+    int i;
+
+    printf("Spiral Order: ");
+    while (top <= bottom && left <= right) {
+        // Print top row (left to right)
+        for (i = left; i <= right; i++) {
+            printf("%d ", mat[top][i]);
+        }
+        top++;
+
+        // Print right column (top to bottom)
+        for (i = top; i <= bottom; i++) {
+            printf("%d ", mat[i][right]);
+        }
+        right--;
+
+        // Print bottom row (right to left)
+        if (top <= bottom) {
+            for (i = right; i >= left; i--) {
+                printf("%d ", mat[bottom][i]);
+            }
+            bottom--;
+        }
+
+        // Print left column (bottom to top)
+        if (left <= right) {
+            for (i = bottom; i >= top; i--) {
+                printf("%d ", mat[i][left]);
+            }
+            left++;
+        }
+    }
+    printf("\n");
+}
+
 int main() {
-    int n, i, sum = 0;
-    int arr[100];
-    int *ptr;
+    int r, c, i, j;
 
-    printf("Enter the number of elements: ");
-    scanf("%d", &n);
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &r, &c);
 
-    printf("Enter %d elements:\n", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
+    int mat[r][c];
+
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < c; j++) {
+            scanf("%d", &mat[i][j]);
+        }
     }
 
-    ptr = arr; // Point to the first element of the array
-
-    for (i = 0; i < n; i++) {
-        sum += *(ptr + i);
-    }
-
-    printf("Sum of array elements = %d\n", sum);
+    spiralPrint(r, c, mat);
 
     return 0;
 }
+
 # Output:
-<img width="552" height="350" alt="image" src="https://github.com/user-attachments/assets/ea7cc1f5-4f56-46e1-9ee9-8f3738241a94" />
+<img width="483" height="618" alt="image" src="https://github.com/user-attachments/assets/22376b09-9132-4d7d-84e9-2f220035fc3a" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -329,43 +391,48 @@ To build a C program to convert a string as described above, using a user-define
  Stop
 # Program:
 #include <stdio.h>
-#include <stdlib.h>
+#include <ctype.h>
+
+void convertFirstLast(char str[]) {
+    int i = 0;
+
+    while (str[i] != '\0') {
+        // Skip leading spaces before a word
+        while (str[i] == ' ') {
+            i++;
+        }
+
+        if (str[i] == '\0') {
+            break;
+        }
+
+        // Convert first character of the word to uppercase
+        str[i] = toupper(str[i]);
+
+        // Move to the end of the current word
+        while (str[i] != ' ' && str[i] != '\0') {
+            i++;
+        }
+
+        // Convert last character of the word to uppercase
+        str[i - 1] = toupper(str[i - 1]);
+    }
+}
 
 int main() {
-    int n, i;
-    int *ptr;
-    int sum = 0;
+    char str[100];
 
-    printf("Enter the number of elements: ");
-    scanf("%d", &n);
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
 
-    // Dynamically allocate memory using malloc()
-    ptr = (int*)malloc(n * sizeof(int));
+    convertFirstLast(str);
 
-    if (ptr == NULL) {
-        printf("Memory allocation failed!\n");
-        return 1;
-    }
-
-    printf("Enter %d elements:\n", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", ptr + i);
-        sum += *(ptr + i);
-    }
-
-    printf("Elements entered: ");
-    for (i = 0; i < n; i++) {
-        printf("%d ", *(ptr + i));
-    }
-    printf("\nSum = %d\n", sum);
-
-    // Free the allocated memory
-    free(ptr);
+    printf("Modified string: %s\n", str);
 
     return 0;
 }
 # Output:
-<img width="531" height="387" alt="image" src="https://github.com/user-attachments/assets/13fd9715-d86f-4366-8d18-7bdc4fc13108" />
+<img width="370" height="252" alt="image" src="https://github.com/user-attachments/assets/b3bfa8fe-9874-41b9-879a-8c99f215c582" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
